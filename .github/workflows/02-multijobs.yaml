@@ -1,0 +1,23 @@
+name: 01- my first workflow
+
+on: 
+  push:
+    branches: ["*"] 
+
+jobs:
+  myjob-1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: run a single command
+        run: echo "Welcome to GHA Classes"
+      - name: run multiple commands
+        run: |
+          echo "hello from Avinash"
+          echo "You are learning GHA"
+          cat /etc/os-release
+  myjob-2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: run a single command in job 2
+        run: echo "This is from second job"
+      
