@@ -19,3 +19,9 @@ jobs:
               run: echo "My project name is ${{ vars.PROJECT_NAME }}"
             - name: print the Context variables                     #Context variable
               run: echo "My repo name is ${{ github.repository }} and Owner of this repo is ${{ github.repository_owner}} and run id is ${{ github.run_id}}"
+            - name: use a secret
+              env:
+                PASSWORD: ${{ secrets.MY_PASSWORD }}
+              run: |
+                echo "The password is $PASSWORD"
+                echo "It has ${#PASSWORD} characters"
