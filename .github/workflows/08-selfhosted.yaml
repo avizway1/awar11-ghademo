@@ -15,4 +15,19 @@ jobs:
             - name: Use IAM role and List buckets
               run: | 
                 aws s3 ls
-                aws s3 mb s3://avinash.gha.create.30122026
+                # aws s3 mb s3://avinash.gha.create.30122026
+            - name: Which system
+              run: |
+                head -2 /etc/os-release
+                uname -m
+
+            - name: How big
+              run: |
+                 nproc
+                 free -h
+                 df -h /
+
+            - name: Who am I
+              run: |
+                 whoami
+                 sudo -n true && echo "sudo works without a password"
