@@ -21,4 +21,5 @@ jobs:
             - name: use OIDC and List buckets
               run: |
                 aws s3 ls
-                aws s3 mb s3://avinash.gha.create.test2323.oidc
+                aws s3 mb s3://avinash.gha.create.test2323.oidc2
+                aws sts get-caller-identity
