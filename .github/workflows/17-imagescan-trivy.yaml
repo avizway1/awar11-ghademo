@@ -1,13 +1,18 @@
-
 name: 17 - Docker image scan with Trivy
 
+# Run after workflow 13 has pushed a new image, so "latest" is the image just built.
+# (On "push" this workflow started at the same time as workflow 13 and scanned yesterday's image.)
 on:
     workflow_dispatch:
-    push:
+    workflow_run:
+        workflows: ["13 - Build and push Docker image to Docker Hub"]
+        types: [completed]
         branches: [main]
 
 jobs:
     scan-image:
+        # skip the scan when the build in workflow 13 failed
+        if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
         runs-on: ubuntu-latest
         defaults:
             run:
@@ -25,9 +30,10 @@ jobs:
             - name: Run Trivy vulnerability scanner
               uses: aquasecurity/trivy-action@v0.36.0
               with:
-                image-ref: '${{ secrets.DOCKERHUB_USERNAME }}/awar10-gha-app:latest'
+                image-ref: '${{ secrets.DOCKERHUB_USERNAME }}/aviz-lab-gha-app:latest'
                 format: 'table'
-                exit-code: '0'
+                exit-code: '1'           # fail the job on a finding
+                ignore-unfixed: true     # ...but only if a fix exists
                 vuln-type: 'os,library'
                 severity: 'CRITICAL,HIGH'
                 trivyignores: ${{ github.workspace }}/.trivyignore
