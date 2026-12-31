@@ -30,7 +30,7 @@ jobs:
             - name: Run Trivy vulnerability scanner
               uses: aquasecurity/trivy-action@v0.36.0
               with:
-                image-ref: '${{ secrets.DOCKERHUB_USERNAME }}/aviz-lab-gha-app:latest'
+                image-ref: '${{ secrets.DOCKERHUB_USERNAME }}/awar11-gha-app:latest'
                 format: 'table'
                 exit-code: '1'           # fail the job on a finding
                 ignore-unfixed: true     # ...but only if a fix exists
