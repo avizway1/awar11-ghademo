@@ -28,6 +28,16 @@ jobs:
 
             - name: Audit dependencies for CVE
               run: pip-audit -r python-app/requirements.txt
-            
+
+            # -r audits the app's requirements (without it pip-audit checks the runner's own packages)
+            # if: always() = write the report even when the scan step above failed
             - name: export result to json
-              run: pip-audit -f json
+              if: always()
+              run: pip-audit -r python-app/requirements.txt -f json -o audit.json
+
+            - name: upload the report
+              if: always()
+              uses: actions/upload-artifact@v7
+              with:
+                name: pip-audit-report
+                path: audit.json
